@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleSnap — Theme &amp; CSS Inspector</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Compact Header -->
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <img src="icons/logo.svg" alt="StyleSnap" width="26" height="26" class="brand-logo">
+          <div class="brand-copy">
+            <span class="brand-name">StyleSnap</span>
+            <span class="brand-badge">MV3</span>
+          </div>
+        </div>
+        <span id="domain-pill" class="domain-pill" title="Active tab">No active tab</span>
+      </div>
+
+      <div class="quick-actions">
+        <button id="btn-scan-theme" type="button" class="btn btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor" fill-opacity="0.45"/>
+          </svg>
+          <span>Scan Theme</span>
+        </button>
+
+        <button id="btn-pick-element" type="button" class="btn btn-primary" aria-pressed="false">
+          <span class="pick-dot" aria-hidden="true"></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 8l4 4-4 4-4-4z" fill="currentColor"/>
+          </svg>
+          <span id="pick-label">Pick Element</span>
+        </button>
+      </div>
+
+      <!-- 3-Tab Navigation -->
+      <nav class="tab-bar" role="tablist" aria-label="Inspector sections">
+        <button id="tab-theme" type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-theme" data-tab="theme">
+          <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="8.5" r="1.2" fill="currentColor"/>
+            <circle cx="8.5" cy="12.5" r="1.2" fill="currentColor"/>
+            <circle cx="15.5" cy="12.5" r="1.2" fill="currentColor"/>
+          </svg>
+          <span>Theme</span>
+        </button>
+
+        <button id="tab-inspect" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-inspect" data-tab="inspect">
+          <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Inspect</span>
+        </button>
+
+        <button id="tab-assets" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-assets" data-tab="assets">
+          <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.5 13v7M13 16.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Assets</span>
+          <span id="assets-count-pill" class="count-pill" hidden>0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+      <!-- Friendly Restricted Page / Access Banner -->
+      <div id="restricted-banner" class="banner" role="alert" hidden>
+        <svg class="banner-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="banner-body">
+          <strong id="banner-title" class="banner-title">Restricted Page</strong>
+          <p id="banner-message" class="banner-text">Browser-internal pages cannot be inspected. Switch to any regular website and click Scan Theme.</p>
+        </div>
+      </div>
+
+      <!-- TAB 1: THEME (Color Palette + Typography) -->
+      <section id="panel-theme" class="tab-panel" role="tabpanel" aria-labelledby="tab-theme">
+        <div class="toolbar-card">
+          <div class="segmented" role="group" aria-label="Color format">
+            <button type="button" class="seg-btn is-active" data-format="hex">HEX</button>
+            <button type="button" class="seg-btn" data-format="rgb">RGB</button>
+            <button type="button" class="seg-btn" data-format="hsl">HSL</button>
+          </div>
+          <div class="export-group">
+            <button id="btn-export-css" type="button" class="btn btn-chip" disabled>Copy CSS Vars</button>
+            <button id="btn-export-tw" type="button" class="btn btn-chip" disabled>Copy Tailwind JSON</button>
+          </div>
+        </div>
+
+        <div id="theme-empty" class="empty-card">
+          <div class="empty-icon-wrap">
+            <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/>
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor" fill-opacity="0.4"/>
+            </svg>
+          </div>
+          <h2 class="empty-title">Extract this site's palette</h2>
+          <p class="empty-text">Scan the active page to collect surface colors, accents, and heading/body typography in one click.</p>
+          <button id="btn-empty-scan" type="button" class="btn btn-primary btn-sm">Scan Active Page</button>
+        </div>
+
+        <div id="theme-results" class="stack" hidden>
+          <div class="meta-row">
+            <span id="theme-meta-summary" class="meta-text">0 colors detected</span>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Primary &amp; Surface Colors</h2>
+              <span id="surface-count" class="subtle-badge">0</span>
+            </div>
+            <div id="surface-grid" class="swatch-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Text &amp; Accent Colors</h2>
+              <span id="accent-count" class="subtle-badge">0</span>
+            </div>
+            <div id="accent-grid" class="swatch-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Typography</h2>
+            </div>
+            <div id="typography-list" class="type-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INSPECT (Live Element CSS / Tailwind / Box Model / Contrast) -->
+      <section id="panel-inspect" class="tab-panel" role="tabpanel" aria-labelledby="tab-inspect" hidden>
+        <div id="inspect-empty" class="empty-card">
+          <div class="empty-icon-wrap">
+            <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 8l4 4-4 4-4-4z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2 class="empty-title">Inspect any element live</h2>
+          <p class="empty-text">Activate Pick Element, hover over the page, and click to capture Clean CSS, Tailwind classes, box model metrics, and WCAG contrast.</p>
+          <button id="btn-empty-pick" type="button" class="btn btn-primary btn-sm">Start Picking</button>
+        </div>
+
+        <div id="inspect-results" class="stack" hidden>
+          <!-- Selected Element Header -->
+          <div class="card inspect-header-card">
+            <div class="inspect-summary">
+              <div class="inspect-selector-wrap">
+                <code id="inspect-selector" class="inspect-selector">&lt;element&gt;</code>
+                <span id="inspect-dimensions" class="dim-badge">0 × 0px</span>
+              </div>
+              <button id="btn-repick" type="button" class="btn btn-chip">Re-pick</button>
+            </div>
+            <div id="breadcrumb-bar" class="breadcrumb-bar" aria-label="Parent element breadcrumbs"></div>
+          </div>
+
+          <!-- Clean CSS / Tailwind Code Card -->
+          <div class="card">
+            <div class="code-toolbar">
+              <div class="segmented" role="group" aria-label="Code output format">
+                <button type="button" class="seg-btn is-active" data-code-mode="css">Clean CSS</button>
+                <button type="button" class="seg-btn" data-code-mode="tailwind">Tailwind</button>
+              </div>
+              <div class="code-actions">
+                <button id="btn-copy-code" type="button" class="btn btn-chip btn-chip-accent">Copy</button>
+                <button id="btn-pin-code" type="button" class="btn btn-chip" title="Save snippet to Pins">Pin</button>
+              </div>
+            </div>
+            <div id="code-output" class="code-box" tabindex="0"></div>
+          </div>
+
+          <!-- WCAG 2.1 Contrast Card -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">WCAG Contrast Ratio</h2>
+              <span id="contrast-type-badge" class="subtle-badge">Normal Text</span>
+            </div>
+            <div class="contrast-body">
+              <div id="contrast-preview" class="contrast-preview">Aa</div>
+              <div class="contrast-stats">
+                <div class="contrast-ratio-row">
+                  <span id="contrast-ratio" class="contrast-ratio">—</span>
+                  <div class="wcag-badges">
+                    <span id="badge-aa" class="status-badge">AA</span>
+                    <span id="badge-aaa" class="status-badge">AAA</span>
+                  </div>
+                </div>
+                <div class="contrast-colors">
+                  <span class="color-pair">
+                    <span id="contrast-fg-dot" class="mini-dot"></span>
+                    <code id="contrast-fg-hex">#000000</code>
+                  </span>
+                  <span class="pair-sep">on</span>
+                  <span class="color-pair">
+                    <span id="contrast-bg-dot" class="mini-dot"></span>
+                    <code id="contrast-bg-hex">#FFFFFF</code>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual CSS Box Model Card -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Box Model</h2>
+              <span class="subtle-badge">px</span>
+            </div>
+            <div class="box-model">
+              <div class="bm-layer bm-margin">
+                <span class="bm-label">margin</span>
+                <span id="bm-mt" class="bm-val bm-top">0</span>
+                <span id="bm-mr" class="bm-val bm-right">0</span>
+                <span id="bm-mb" class="bm-val bm-bottom">0</span>
+                <span id="bm-ml" class="bm-val bm-left">0</span>
+                <div class="bm-layer bm-border">
+                  <span class="bm-label">border</span>
+                  <span id="bm-bt" class="bm-val bm-top">0</span>
+                  <span id="bm-br" class="bm-val bm-right">0</span>
+                  <span id="bm-bb" class="bm-val bm-bottom">0</span>
+                  <span id="bm-bl" class="bm-val bm-left">0</span>
+                  <div class="bm-layer bm-padding">
+                    <span class="bm-label">padding</span>
+                    <span id="bm-pt" class="bm-val bm-top">0</span>
+                    <span id="bm-pr" class="bm-val bm-right">0</span>
+                    <span id="bm-pb" class="bm-val bm-bottom">0</span>
+                    <span id="bm-pl" class="bm-val bm-left">0</span>
+                    <div id="bm-content" class="bm-content">0 × 0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ASSETS (Inline SVGs + Saved Pins) -->
+      <section id="panel-assets" class="tab-panel" role="tabpanel" aria-labelledby="tab-assets" hidden>
+        <div class="stack">
+          <!-- Inline SVGs Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-row">
+                <h2 class="card-title">Inline SVGs</h2>
+                <span id="svg-count" class="subtle-badge">0</span>
+              </div>
+              <button id="btn-scan-svgs" type="button" class="btn btn-chip btn-chip-accent">Scan SVGs</button>
+            </div>
+            <div id="svg-empty" class="inline-empty">
+              <p>Click <strong>Scan SVGs</strong> to extract up to 30 unique inline icons and logos from the current page.</p>
+            </div>
+            <div id="svg-grid" class="svg-grid" hidden></div>
+          </div>
+
+          <!-- Saved Pins Card -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-row">
+                <h2 class="card-title">Saved Pins</h2>
+                <span id="pins-count" class="subtle-badge">0</span>
+              </div>
+              <button id="btn-clear-pins" type="button" class="btn btn-chip btn-danger-ghost" hidden>Clear All</button>
+            </div>
+            <div id="pins-empty" class="inline-empty">
+              <p>Pin any color swatch or CSS/Tailwind snippet to keep it saved across sessions.</p>
+            </div>
+            <div id="pins-list" class="pins-list" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
