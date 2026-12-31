@@ -20,6 +20,57 @@
 
 ---
 
+## Screenshots
+
+### Live Element Inspection (Full-Window Side Panel)
+
+<p align="center">
+  <img src="screenshots/01-inspect-live-css.jpg" alt="StyleSnap live element picker, parent breadcrumbs, and Clean CSS on stripe.com" width="100%" />
+  <br />
+  <sub><em>Live page highlight overlay, parent breadcrumb trail, and Clean CSS / Tailwind output on <code>stripe.com</code></em></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/02-inspect-wcag-boxmodel.jpg" alt="StyleSnap WCAG 2.1 contrast ratio 8.37:1 AA/AAA pass and visual Box Model" width="100%" />
+  <br />
+  <sub><em>Real-time WCAG 2.1 contrast check (<code>8.37 : 1</code> — AA &amp; AAA Pass) and nested pixel Box Model</em></sub>
+</p>
+
+### Side Panel Views
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/03-theme-scanner-stripe.png" alt="Theme Scanner on stripe.com" width="260" /><br />
+      <sub><strong>Theme Scanner · stripe.com</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/04-theme-accents-stripe.png" alt="Text and Accent Palette" width="260" /><br />
+      <sub><strong>Text &amp; Accent Palette</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/05-theme-typography.png" alt="Typography Detection" width="260" /><br />
+      <sub><strong>Typography Detection</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="screenshots/06-theme-scanner-wise.png" alt="Multi-Site Scan on wise.com" width="260" /><br />
+      <sub><strong>Multi-Site Scan · wise.com</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/07-assets-inline-svgs.png" alt="Inline SVG Extractor showing 30 SVGs" width="260" /><br />
+      <sub><strong>Inline SVG Extractor · 30 SVGs</strong></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="screenshots/08-assets-saved-pins.png" alt="Saved Pins with CSS and color swatches" width="260" /><br />
+      <sub><strong>Saved Pins · CSS &amp; Colors</strong></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Features
 
 ### 1. Website Theme & Typography Scanner (`Theme` Tab)
@@ -85,6 +136,7 @@ stylesnap-extension/
 │   ├── icon48.png
 │   ├── icon128.png
 │   └── logo-512.png
+├── screenshots/           # Matched full-window & Side Panel preview screenshots
 ├── README.md
 ├── LICENSE
 └── .gitignore
